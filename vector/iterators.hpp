@@ -37,7 +37,7 @@ public:
 private:
 	pointer _ptr;
 };
-
+// Implementations
 template<class T>
 Iterator<T>::Iterator(void)
 :_ptr(nullptr){}
@@ -99,10 +99,25 @@ bool Iterator<T>::operator != (Iterator<T> const &rhs)
 }
 
 template<class T>
+Iterator<T> &Iterator<T>::operator ++ (void)
+{
+	this->_ptr++;
+	return *this;
+}
+
+template<class T>
+Iterator<T> Iterator<T>::operator ++ (int)
+{
+	Iterator<T> tmp = *this;
+	this->_ptr++;
+	return tmp;
+}
+
+template<class T>
 std::ostream	&operator << (std::ostream &o, Iterator<T> const &obj)
 {
-	o << "Address: " << obj.get_ptr() << std::endl;
-	o << "Value: " << *obj.get_ptr() << std::endl;
+	o << "Address: " << std::hex << obj.get_ptr() << std::endl;
+	//o << "Value: " << *obj.get_ptr() << std::endl;
 	return o;
 }
 #endif
